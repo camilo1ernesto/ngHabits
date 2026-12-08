@@ -1,59 +1,39 @@
-# HabitTracker
+# Habit Tracker
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.32.
+A simple local habit tracker built with Angular 21. You can create, edit and delete habits, mark one as done for today, and filter or search the list. Data is saved in the browser's `localStorage`.
 
-## Development server
-
-To start a local development server, run:
-
+## Run it
 ```bash
-ng serve
+npm install
+npm start                    # http://localhost:4200 → /habits
+npx ng test --watch=false    # unit + integration tests (Vitest)
+npm run build                # production build → dist/habit-tracker
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Features
+| Feature | Requirement |
+|---|---|
+| Create / edit / delete habits (delete asks for confirmation) | FR-01–03 |
+| Mark done for today, or undo it | FR-04 |
+| List with an All / Done today / Not done today filter | FR-05–06 |
+| Search by name | FR-10 |
+| Optional target frequency (daily or N per week) and reminder time | FR-09, FR-11 |
+| Streak counter 🔥 (consecutive days; still counts if today is not done yet) | FR-12 |
+| 30-day heatmap per habit; click a past day to log or unlog it | FR-13, FR-08 |
+| Data survives a reload (`localStorage`, key `habit-tracker.v1`) | FR-07 |
 
-## Code scaffolding
+All Must, Should and Optional requirements are built.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
+## Architecture (short version)
 ```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
+components (presentational) → habits-page (container) → HabitStore (signals)
+  → HabitRepository (abstract) → LocalStorageHabitRepository
 ```
+- Persistence is chosen in one place, `app.config.ts`. To use a real API, write `HttpHabitRepository` and change that provider.
+- `domain/` holds pure TypeScript (models, date utils, rules).
 
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## Docs
+- [Requirements](docs/requirements.md): FR/NFR with Must/Should/Optional priorities, assumptions, out of scope
+- [Architecture & plan](docs/architecture.md)
+- [ADR-001: Persistence](docs/adr/ADR-001-persistence.md)
+- [CLAUDE.md](CLAUDE.md): guardrails for AI-assisted development
